@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PayPrime — Recharge, Pay Bills &amp; Buy Gift Cards Instantly</title>
+<meta name="description" content="Recharge mobile & DTH, pay electricity, FASTag, broadband, LPG and other BBPS bills, and buy instant-discount gift cards on PayPrime. No sign-up needed.">
+<meta name="theme-color" content="#0000FE">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PayPrime">
+<meta property="og:title" content="PayPrime — Recharge, Bills & Gift Cards">
+<meta property="og:description" content="Instant recharges, BBPS bill payments and gift cards with instant discounts.">
+<meta property="og:image" content="assets/icons/icon-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="topbar-in container">
+    <a class="brand" href="#/home" aria-label="PayPrime home"><img src="assets/payprime-logo.webp" alt="PayPrime" width="132" height="42"></a>
+    <div class="gsearch top">
+      <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg><span class="sr">Search</span><input id="gsearchInput" type="search" placeholder="Search Jio, electricity bill, Amazon voucher…" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gsearchList"></label>
+      <div class="suggest" id="gsearchList" role="listbox"></div>
+    </div>
+    <nav class="topnav" aria-label="Main">
+      <a href="#/home" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg>Home</a>
+      <a href="#/recharge/prepaid" data-nav="recharge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12.6 7.5l-2.4 4.2h3.6l-2.4 4.3"/></svg>Recharge</a>
+      <a href="#/bills/electricity" data-nav="bills"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h13v19l-2.2-1.5-2.1 1.5-2.2-1.5-2.2 1.5-2.1-1.5-2.2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Bills</a>
+      <a href="#/gift" data-nav="gift"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7.5h14V13M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>Gift Cards</a>
+      <a href="#/orders" data-nav="orders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Orders</a>
+    </nav>
+    <div class="top-actions">
+      <button class="icon-btn m-only" id="mSearchBtn" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg></button>
+      <button class="cashback-pill" id="cashbackPill" data-act="cashback" aria-label="Cashback earned"><span class="coin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h8M8 11h8M13.5 7c2.5 0 2.5 4 0 4H10l5 6"/></svg></span><span>₹<span id="cbAmt">120</span></span><span class="cb-lbl d-only">Cashback</span></button>
+      <button class="signin-btn" id="signinBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.2-4 4.3-6 8-6s6.8 2 8 6"/></svg><span>Sign In</span></button>
+      <div class="acct-menu" id="acctMenu" role="menu"></div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="container" tabindex="-1">
+
+  <!-- HOME -->
+  <section class="view" id="v-home" aria-label="Home">
+    <div class="hero">
+      <div class="hero-main">
+        <div class="hero-deco"><i></i><i></i><img src="assets/payprime-icon.png" alt=""></div>
+        <span class="eyebrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/></svg> No sign-up needed · Pay as guest</span>
+        <h1>Recharge, pay bills &amp; buy gift cards — instantly.</h1>
+        <p>Mobile &amp; DTH recharges, 20,000+ BBPS billers and 15+ gift card brands with instant discounts. All in one place.</p>
+        <div class="hero-search">
+          <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg><span class="sr">Search services</span><input id="heroSearch" type="search" placeholder="Search Jio recharge, electricity bill, Amazon voucher..." autocomplete="off"></label>
+          <div class="suggest" id="heroList" role="listbox"></div>
+        </div>
+        <div class="hero-chips">
+          <button data-q="Jio">Jio Recharge</button><button data-q="TPCODL">TPCODL Electricity</button><button data-q="FASTag">FASTag</button><button data-q="Amazon">Amazon Pay voucher</button><button data-q="Swiggy">Swiggy</button>
+        </div>
+      </div>
+      <div class="promo-stack">
+        <button class="promo p1" data-act="promo-gift"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7.5h14V13M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg></span><span><b>Instant Discounts on Gift Cards</b><small>Up to 10% OFF on Swiggy, BookMyShow, Domino's &amp; more</small></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+        <button class="promo p2" data-act="promo-bills"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/></svg></span><span><b>Zero-Fee UPI Bill Pay</b><small>No convenience fee on any BBPS bill via UPI</small></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span><span class="tagx">₹0 FEE</span></button>
+        <button class="promo p3" data-act="promo-bbps"><span class="pi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.5 3v5.7c0 4.6-3.2 8.6-7.5 9.7-4.3-1.1-7.5-5.1-7.5-9.7V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>BBPS Assured Instant Receipts</b><small>Every bill gets a Bharat BillPay reference ID</small></span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button>
+      </div>
+    </div>
+
+    <section class="sec card svc-card" aria-labelledby="svcTitle">
+      <div class="svc-head">
+        <div><h2 id="svcTitle">Recharge &amp; Pay Bills</h2><p>Tap a category to start — no account required</p></div>
+        <span class="bbps-badge"><span class="bbps-mark"><b>B</b></span><span>Bharat BillPay<small>BBPS ASSURED</small></span></span>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="gcTitle">
+      <div class="sec-head"><div><h2 id="gcTitle">Trending Gift Cards</h2><p>Instant delivery by SMS &amp; email · Extra savings on every voucher</p></div><a class="link-btn" href="#/gift">View all <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <div class="gc-row" id="trendRow"></div>
+    </section>
+
+    <section class="sec" aria-labelledby="qrTitle">
+      <div class="sec-head"><div><h2 id="qrTitle">Quick Repeat</h2><p>Pay again in one tap</p></div><a class="link-btn" href="#/orders">All orders <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a></div>
+      <div class="repeat-row" id="repeatRow"></div>
+    </section>
+
+    <div class="trust">
+      <div class="trust-item"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l7.5 3v5.7c0 4.6-3.2 8.6-7.5 9.7-4.3-1.1-7.5-5.1-7.5-9.7V5.8z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>BBPS Assured</b><small>NPCI Bharat BillPay network</small></span></div>
+      <div class="trust-item"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10.5" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></span><span><b>256-bit SSL</b><small>Bank-grade encryption</small></span></div>
+      <div class="trust-item"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/></svg></span><span><b>Instant Delivery</b><small>Recharges &amp; vouchers in seconds</small></span></div>
+      <div class="trust-item"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="13.5" width="4" height="6" rx="1.5"/><rect x="17" y="13.5" width="4" height="6" rx="1.5"/><path d="M19 19.5c0 1.2-1.5 2-4 2h-2"/></svg></span><span><b>24x7 Support</b><small>Chat, call &amp; email help</small></span></div>
+    </div>
+  </section>
+
+  <!-- RECHARGE -->
+  <section class="view" id="v-recharge" aria-label="Recharge">
+    <div class="page-head">
+      <div><h1>Recharge</h1><p>Instant mobile &amp; DTH recharges with live operator plans</p></div>
+      <div class="seg" id="rcSeg" role="group" aria-label="Recharge type"><button data-rcmode="prepaid">Prepaid</button><button data-rcmode="postpaid">Postpaid</button><button data-rcmode="dth">DTH</button></div>
+    </div>
+    <div class="split"><div class="card form-card" id="rcForm"></div><div class="card plans-card" id="rcPlans"></div></div>
+  </section>
+
+  <!-- BILLS -->
+  <section class="view" id="v-bills" aria-label="Bill payments">
+    <div class="page-head">
+      <div><h1>Pay Bills</h1><p>Fetch &amp; pay any bill on Bharat BillPay — zero convenience fee on UPI</p></div>
+      <span class="bbps-badge"><span class="bbps-mark"><b>B</b></span><span>Bharat BillPay<small>BBPS ASSURED</small></span></span>
+    </div>
+    <div class="pills" id="billPills" role="tablist" aria-label="Bill categories"></div>
+    <div class="split">
+      <div class="card biller-card">
+        <h3 id="billerHead">Select Biller</h3>
+        <label class="search-field sm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg><span class="sr">Search billers</span><input id="billerQ" type="search" placeholder="Search billers" autocomplete="off"></label>
+        <div class="biller-list" id="billerList"></div>
+      </div>
+      <div id="billMain"></div>
+    </div>
+  </section>
+
+  <!-- GIFT CARDS -->
+  <section class="view" id="v-gift" aria-label="Gift cards">
+    <div class="gift-hero">
+      <div class="gh-deco"></div>
+      <div>
+        <h1>Gift Cards Store</h1>
+        <p>Buy for yourself or send as a gift. Instant discounts up to 10% with codes delivered in seconds.</p>
+        <label class="search-field"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg><span class="sr">Search brands</span><input id="gcQ" type="search" placeholder="Search brands — Amazon, Swiggy, Myntra..." autocomplete="off"></label>
+      </div>
+      <div class="gh-steps"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7.5h14V13M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>Pick a brand &amp; amount</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.5L4.5 13.5H12l-1 8 8.5-11H12l1-8z"/></svg>Pay with UPI or card</div><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-7 18-4-7-7-4z"/></svg>Get code &amp; PIN instantly</div></div>
+    </div>
+    <div class="pills" id="gcCats" role="tablist" aria-label="Gift card categories"></div>
+    <div class="gc-grid" id="gcGrid"></div>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="view" id="v-orders" aria-label="Orders">
+    <div class="page-head"><div><h1>Orders &amp; Receipts</h1><p>Every recharge, bill and voucher — view receipts or repeat in one tap</p></div></div>
+    <div id="syncNudge"></div>
+    <div class="pills" id="ordFilters"></div>
+    <div class="card ord-wrap" id="ordList"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-in">
+      <div><img src="assets/payprime-logo-dark.png" alt="PayPrime" width="132" height="42"><p>Recharge, BBPS bill payments and gift cards for everyone. Fast, secure and rewarding.</p></div>
+      <div><h5>Recharge</h5><a href="#/recharge/prepaid">Mobile Prepaid</a><a href="#/recharge/postpaid">Postpaid</a><a href="#/recharge/dth">DTH</a></div>
+      <div><h5>Pay Bills</h5><a href="#/bills/electricity">Electricity</a><a href="#/bills/fastag">FASTag</a><a href="#/bills/broadband">Broadband</a><a href="#/bills/creditcard">Credit Card</a></div>
+      <div><h5>Gift Cards</h5><a href="#/gift">All Brands</a><a href="#/orders">My Orders</a><a href="#/home" data-act="support">24x7 Support</a></div>
+    </div>
+    <div class="legal">© 2026 PayPrime Fintech Private Limited. Bharat BillPay and BBPS are trademarks of NPCI Bharat BillPay Ltd. All brand names and logos are trademarks of their respective owners. Demo experience — no real money is charged.</div>
+  </div>
+</footer>
+
+<nav class="tabbar" aria-label="Bottom navigation">
+  <a href="#/home" data-nav="home"><span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5L12 3.5l8.5 7V20a1 1 0 0 1-1 1h-5v-6h-5v6h-5a1 1 0 0 1-1-1z"/></svg></span>Home</a>
+  <a href="#/recharge/prepaid" data-nav="recharge"><span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12.6 7.5l-2.4 4.2h3.6l-2.4 4.3"/></svg></span>Recharge</a>
+  <a href="#/bills/electricity" data-nav="bills"><span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 2.5h13v19l-2.2-1.5-2.1 1.5-2.2-1.5-2.2 1.5-2.1-1.5-2.2 1.5z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>Bills</a>
+  <a href="#/gift" data-nav="gift"><span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v7.5h14V13M12 8v12.5"/><path d="M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg></span>Gift Cards</a>
+  <a href="#/orders" data-nav="orders"><span class="tb-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Orders</a>
+</nav>
+
+<!-- Gift card purchase sheet -->
+<div class="overlay" id="giftSheet" aria-hidden="true">
+  <div class="sheet gift" role="dialog" aria-modal="true" aria-labelledby="giftTitle" tabindex="-1">
+    <button class="grabber" data-close="giftSheet" aria-label="Close"></button>
+    <div class="sheet-head"><h3 id="giftTitle">Gift Card</h3><button class="x-btn" data-close="giftSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body" id="giftBody"></div>
+    <div class="sheet-foot" id="giftFoot"></div>
+  </div>
+</div>
+
+<!-- Checkout sheet -->
+<div class="overlay" id="coSheet" aria-hidden="true">
+  <div class="sheet wide" role="dialog" aria-modal="true" aria-labelledby="coTitle" tabindex="-1">
+    <button class="grabber" data-close="coSheet" aria-label="Close"></button>
+    <div class="sheet-head"><h3 id="coTitle">Checkout<small>Secure payment · Guest checkout</small></h3><button class="x-btn" data-close="coSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body" id="coBody"></div>
+    <div class="sheet-foot" id="coFoot"></div>
+    <div class="proc" id="coProc" role="status" aria-live="polite"><div class="spinner"></div><b id="procTxt">Processing payment securely…</b><small>Please don't close this window</small></div>
+  </div>
+</div>
+
+<!-- Receipt -->
+<div class="overlay" id="rcSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="rcTitle" tabindex="-1">
+    <button class="grabber" data-close="rcSheet" aria-label="Close"></button>
+    <div class="sheet-head"><h3 id="rcTitle">Receipt</h3><button class="x-btn" data-close="rcSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body" id="rcBody" style="padding:0"></div>
+  </div>
+</div>
+
+<!-- Login -->
+<div class="overlay" id="loginSheet" aria-hidden="true">
+  <div class="sheet narrow" role="dialog" aria-modal="true" aria-labelledby="loginTitle" tabindex="-1">
+    <button class="grabber" data-close="loginSheet" aria-label="Close"></button>
+    <div class="sheet-head"><h3 id="loginTitle">Sign in with Mobile OTP</h3><button class="x-btn" data-close="loginSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body" id="loginBody"></div>
+  </div>
+</div>
+
+<!-- Mobile search -->
+<div class="overlay" id="srchSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-label="Search" tabindex="-1">
+    <button class="grabber" data-close="srchSheet" aria-label="Close"></button>
+    <div class="sheet-head"><label class="search-field" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></svg><span class="sr">Search</span><input id="mSearchInput" type="search" placeholder="Search recharges, billers, gift cards" autocomplete="off"></label><button class="x-btn" data-close="srchSheet" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="sheet-body"><div class="suggest static" id="mSearchList" role="listbox"></div></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/app.js" defer></script>
+</body>
+</html>
